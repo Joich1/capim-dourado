@@ -123,6 +123,81 @@ const PRODUCTS = [
         shortDesc: 'Cesta rígida espaçosa com alças em tom caramelo e rebites metálicos, perfeita para presentes completos, flores e café da manhã.',
         fullDesc: 'Nossa Cesta une estrutura firme em cartonagem rígida, acabamento fosco elegante e alças laterais em tom caramelo com rebites metálicos. Ideal para compor cestas afetivas de café da manhã, orquídeas, doces, latas e kits especiais.',
         details: 'Medida: 30 × 22 × 10 cm · Sem laço · Com alças caramelo e rebites metálicos · Cores sob consulta.'
+    },
+    {
+        id: 'caixa-vinho',
+        name: 'Caixa Vinho',
+        category: 'Presentes',
+        price: 35.00,
+        size: '21 × 8,5 × 8,5 cm',
+        hasRibbon: false,
+        image: './img/caixavinho4.jpg',
+        media: [
+            {
+                type: 'image',
+                src: './img/caixavinho4.jpg',
+                alt: 'Caixa Vinho com alça caramelo e logo dourada personalizada'
+            },
+            {
+                type: 'image',
+                src: './img/caixavinho2.jpg',
+                alt: 'Caixa Vinho sendo segurada pela alça ao lado da garrafa'
+            },
+            {
+                type: 'image',
+                src: './img/caixavinho1.jpeg',
+                alt: 'Detalhe da aplicação da logo em dourado na Caixa Vinho'
+            },
+            {
+                type: 'image',
+                src: './img/caixavinho3.jpg',
+                alt: 'Caixa Vinho vista frontal com alça e garrafa'
+            },
+            {
+                type: 'video',
+                src: './img/caixavinho5.mp4',
+                poster: './img/caixavinho4.jpg',
+                alt: 'Vídeo da Caixa Vinho'
+            }
+        ],
+        shortDesc: 'Caixa rígida vertical para garrafa de vinho, com alça caramelo, rebites metálicos e personalização em dourado.',
+        fullDesc: 'Pensada para transformar a entrega de vinhos em um presente marcante e sofisticado. Produzida em cartonagem rígida com acabamento fosco, alça resistente em tom caramelo com rebites e opção de aplicação da sua logo em dourado.',
+        details: 'Medida: 21 × 8,5 × 8,5 cm · Sem laço · Com alça caramelo e rebites · Personalizável com logo.'
+    },
+    {
+        id: 'caixa-sempre-viva',
+        name: 'Caixa Sempre Viva',
+        category: 'Presentes',
+        price: 18.00,
+        size: '10 × 8 × 4 cm',
+        hasRibbon: false,
+        image: './img/caixasempreviva1.jpg',
+        media: [
+            {
+                type: 'image',
+                src: './img/caixasempreviva1.jpg',
+                alt: 'Caixa Sempre Viva com elástico dourado e raminho de flores'
+            },
+            {
+                type: 'image',
+                src: './img/caixasempreviva2.jpg',
+                alt: 'Caixas Sempre Viva em tom terracota com elástico dourado'
+            },
+            {
+                type: 'image',
+                src: './img/caixasempreviva3.jpg',
+                alt: 'Detalhe das flores sempre-vivas e elástico dourado na tampa'
+            },
+            {
+                type: 'video',
+                src: './img/caixasempreviva4.mp4',
+                poster: './img/caixasempreviva1.jpg',
+                alt: 'Vídeo da Caixa Sempre Viva'
+            }
+        ],
+        shortDesc: 'Caixa delicada com tampa articulada, finalizada com elástico dourado e mini raminho natural de flores sempre-vivas.',
+        fullDesc: 'Um mimo encantador para lembrancinhas de casamento, batizado, eventos e presentes afetivos. Feita em cartonagem rígida com acabamento fosco, acompanha elástico dourado e raminho natural de flores sempre-vivas na tampa.',
+        details: 'Medida: 10 × 8 × 4 cm · Acompanha elástico dourado e flor sempre-viva (padrão do modelo).'
     }
 ];
 
