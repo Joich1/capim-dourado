@@ -407,6 +407,7 @@ function openProductModal(productId) {
     const noteInput = document.getElementById('modalNote');
     if (noteInput) noteInput.value = '';
 
+    backdrop.scrollTop = 0;
     backdrop.classList.add('open');
     backdrop.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';

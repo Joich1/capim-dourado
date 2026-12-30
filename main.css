@@ -1125,11 +1125,13 @@ main {
     position: fixed;
     inset: 0;
     z-index: 200;
-    background-color: rgba(45, 30, 22, 0.48);
+    background-color: rgba(45, 30, 22, 0.5);
     backdrop-filter: blur(6px);
-    display: grid;
-    place-items: center;
-    padding: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    overflow-y: auto;
     opacity: 0;
     pointer-events: none;
     transition: opacity var(--transition);
@@ -1142,15 +1144,16 @@ main {
 
 .modal-dialog {
     position: relative;
-    width: min(820px, 100%);
-    max-height: 92vh;
-    overflow-y: auto;
+    width: min(940px, 100%);
+    margin: auto;
     border-radius: var(--radius-lg);
     background-color: var(--ivory);
     border: 1px solid var(--line);
     box-shadow: var(--shadow-lg);
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+    align-items: stretch;
+    overflow: hidden;
     transform: translateY(16px) scale(0.98);
     transition: transform var(--transition);
 }
@@ -1161,17 +1164,20 @@ main {
 
 .modal-close {
     position: absolute;
-    top: 14px;
-    right: 14px;
-    z-index: 2;
-    width: 38px;
-    height: 38px;
+    top: 16px;
+    right: 16px;
+    z-index: 5;
+    width: 40px;
+    height: 40px;
     border-radius: 50%;
-    background-color: rgba(255, 255, 255, 0.92);
+    background-color: rgba(255, 255, 255, 0.94);
     border: 1px solid var(--line);
+    box-shadow: var(--shadow-sm);
     display: grid;
     place-items: center;
-    font-size: 18px;
+    font-size: 20px;
+    line-height: 1;
+    color: var(--ink);
     transition: background-color var(--transition), transform var(--transition);
 }
 
@@ -1182,21 +1188,27 @@ main {
 
 .modal-media {
     background-color: var(--cream);
-    aspect-ratio: 1 / 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 480px;
+    overflow: hidden;
 }
 
 .modal-media img {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    object-position: center;
 }
 
 .modal-content {
-    padding: 32px;
+    padding: 36px 40px 36px;
     display: flex;
     flex-direction: column;
     gap: 14px;
     justify-content: center;
+    min-width: 0;
 }
 
 .modal-category {
@@ -1209,28 +1221,31 @@ main {
 
 .modal-title {
     font-family: var(--font-serif);
-    font-size: 32px;
+    font-size: clamp(1.9rem, 3vw, 2.35rem);
     font-weight: 600;
-    line-height: 1.1;
+    line-height: 1.08;
+    padding-right: 36px;
 }
 
 .modal-price {
-    font-size: 22px;
+    font-size: 23px;
     font-weight: 700;
     color: var(--gold-deep);
 }
 
 .modal-desc {
     font-size: 14.5px;
+    line-height: 1.6;
     color: var(--ink-soft);
 }
 
 .modal-details {
-    padding: 14px 16px;
+    padding: 13px 16px;
     border-radius: var(--radius-sm);
     background-color: var(--cream);
     border: 1px solid var(--line);
     font-size: 13px;
+    line-height: 1.5;
     color: var(--ink-soft);
 }
 
@@ -1239,7 +1254,10 @@ main {
     align-items: center;
     gap: 12px;
     margin-top: 8px;
-    flex-wrap: wrap;
+}
+
+.modal-actions .btn-primary {
+    flex: 1;
 }
 
 .qty-control {
@@ -1539,16 +1557,38 @@ main {
         display: none;
     }
 
+    .modal-backdrop {
+        padding: 14px;
+        align-items: flex-start;
+    }
+
     .modal-dialog {
         grid-template-columns: 1fr;
     }
 
     .modal-media {
-        aspect-ratio: 4 / 3;
+        min-height: 0;
+        height: 250px;
+    }
+
+    .modal-media img {
+        object-fit: contain;
     }
 
     .modal-content {
-        padding: 24px;
+        padding: 22px 22px 26px;
+    }
+
+    .modal-title {
+        padding-right: 0;
+    }
+
+    .modal-actions {
+        flex-wrap: wrap;
+    }
+
+    .modal-actions .btn-primary {
+        min-width: 180px;
     }
 }
 
