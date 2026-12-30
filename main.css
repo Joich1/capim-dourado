@@ -2192,7 +2192,7 @@ main {
     position: relative;
     flex: 1;
     width: 100%;
-    min-height: 380px;
+    min-height: 360px;
     border-radius: var(--radius-md);
     overflow: hidden;
     background-color: #203142;
@@ -2205,7 +2205,7 @@ main {
 .modal-stage video {
     width: 100%;
     height: 100%;
-    max-height: 500px;
+    max-height: 430px;
     object-fit: cover;
     display: block;
 }

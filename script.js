@@ -66,6 +66,63 @@ const PRODUCTS = [
         shortDesc: 'Caixa rígida com tampa articulada e laço delicado, ideal para acomodar até 4 trufas ou bombons com charme.',
         fullDesc: 'Perfeita para lembrancinhas, presentes corporativos e datas especiais. Produzida em cartonagem rígida com acabamento fosco e laço delicado, acomoda com perfeição até 4 trufas ou bombons (como Ferrero Rocher).',
         details: 'Medida: 9 × 9 × 5 cm · Com laço incluso · Acomoda até 4 trufas ou bombons · Cores sob consulta.'
+    },
+    {
+        id: 'cesta',
+        name: 'Cesta',
+        category: 'Cestas',
+        price: 280.00,
+        size: '30 × 22 × 10 cm',
+        hasRibbon: false,
+        image: './img/caixacesta2.jpg',
+        media: [
+            {
+                type: 'image',
+                src: './img/caixacesta2.jpg',
+                alt: 'Cestas Capim Dourado nas cores vermelha e azul com alças caramelo'
+            },
+            {
+                type: 'image',
+                src: './img/caixacesta3.jpg',
+                alt: 'Cesta azul-marinho com alça de couro sintético e orquídea'
+            },
+            {
+                type: 'image',
+                src: './img/caixacesta5.jpg',
+                alt: 'Cesta vermelha com alças caramelo e latas de presente'
+            },
+            {
+                type: 'image',
+                src: './img/caixacesta1.jpeg',
+                alt: 'Detalhe da alça com rebites metálicos na Cesta azul'
+            },
+            {
+                type: 'image',
+                src: './img/caixacesta4.jpg',
+                alt: 'Detalhe superior da Cesta vermelha recheada'
+            },
+            {
+                type: 'video',
+                src: './img/caixacesta6.mp4',
+                poster: './img/caixacesta3.jpg',
+                alt: 'Vídeo da Cesta — ângulo 1'
+            },
+            {
+                type: 'video',
+                src: './img/caixacesta7.mp4',
+                poster: './img/caixacesta5.jpg',
+                alt: 'Vídeo da Cesta — ângulo 2'
+            },
+            {
+                type: 'video',
+                src: './img/caixacesta8.mp4',
+                poster: './img/caixacesta2.jpg',
+                alt: 'Vídeo da Cesta — ângulo 3'
+            }
+        ],
+        shortDesc: 'Cesta rígida espaçosa com alças em tom caramelo e rebites metálicos, perfeita para presentes completos, flores e café da manhã.',
+        fullDesc: 'Nossa Cesta une estrutura firme em cartonagem rígida, acabamento fosco elegante e alças laterais em tom caramelo com rebites metálicos. Ideal para compor cestas afetivas de café da manhã, orquídeas, doces, latas e kits especiais.',
+        details: 'Medida: 30 × 22 × 10 cm · Sem laço · Com alças caramelo e rebites metálicos · Cores sob consulta.'
     }
 ];
 
