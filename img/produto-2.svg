@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" fill="none">
+  <defs>
+    <linearGradient id="bg2" x1="0" y1="0" x2="800" y2="800" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFF4DE"/>
+      <stop offset="55%" stop-color="#FFE8C4"/>
+      <stop offset="100%" stop-color="#FFCED8"/>
+    </linearGradient>
+    <linearGradient id="box2" x1="170" y1="380" x2="630" y2="610" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFDF8"/>
+      <stop offset="100%" stop-color="#EFE0CC"/>
+    </linearGradient>
+    <linearGradient id="rib2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFE6EC"/>
+      <stop offset="55%" stop-color="#FFCED8"/>
+      <stop offset="100%" stop-color="#DF9AAE"/>
+    </linearGradient>
+    <filter id="sh2" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="16"/>
+    </filter>
+  </defs>
+
+  <rect width="800" height="800" fill="url(#bg2)"/>
+  <circle cx="400" cy="400" r="280" fill="#FFFDF8" fill-opacity="0.46"/>
+
+  <!-- Sombra -->
+  <ellipse cx="400" cy="606" rx="260" ry="26" fill="#8C6244" fill-opacity="0.2" filter="url(#sh2)"/>
+
+  <!-- Flores delicadas saindo de dentro da caixa aberta/semiaberta -->
+  <g stroke-linecap="round">
+    <path d="M350 380 L300 220" stroke="#B6843A" stroke-width="4"/>
+    <path d="M400 380 L400 185" stroke="#C99848" stroke-width="4.5"/>
+    <path d="M450 380 L512 225" stroke="#B6843A" stroke-width="4"/>
+    <ellipse cx="400" cy="188" rx="20" ry="48" fill="#E9C77E"/>
+    <ellipse cx="304" cy="224" rx="17" ry="40" transform="rotate(-18 304 224)" fill="#F3D999"/>
+    <ellipse cx="508" cy="228" rx="17" ry="40" transform="rotate(20 508 228)" fill="#E3BA6E"/>
+    <g transform="translate(345,270)">
+      <circle cx="0" cy="0" r="26" fill="#FFCED8"/>
+      <circle cx="-16" cy="-12" r="16" fill="#FFE8ED"/>
+      <circle cx="16" cy="-12" r="16" fill="#FFDDDD"/>
+      <circle cx="0" cy="0" r="8" fill="#B6843A"/>
+    </g>
+    <g transform="translate(465,284) scale(0.86)">
+      <circle cx="0" cy="0" r="24" fill="#FFF4DE"/>
+      <circle cx="-14" cy="-10" r="14" fill="#FFFFFF"/>
+      <circle cx="14" cy="-10" r="14" fill="#FFCED8"/>
+      <circle cx="0" cy="0" r="7" fill="#C99848"/>
+    </g>
+  </g>
+
+  <!-- Caixa rígida creme baixa -->
+  <rect x="160" y="380" width="480" height="220" rx="16" fill="url(#box2)" stroke="#DEC4A6" stroke-width="2"/>
+  <rect x="160" y="380" width="480" height="20" fill="#CEAE89" fill-opacity="0.22"/>
+  <!-- Borda superior fina -->
+  <rect x="150" y="346" width="500" height="40" rx="10" fill="#FFFDF9" stroke="#DEC4A6" stroke-width="2"/>
+
+  <!-- Faixa e laço rosé na frente -->
+  <rect x="160" y="468" width="480" height="42" fill="url(#rib2)"/>
+  <path d="M396 488 C338 430 288 456 312 496 C332 528 380 512 396 488 Z" fill="url(#rib2)" stroke="#DF9AAE" stroke-width="1.5"/>
+  <path d="M404 488 C462 430 512 456 488 496 C468 528 420 512 404 488 Z" fill="url(#rib2)" stroke="#DF9AAE" stroke-width="1.5"/>
+  <path d="M390 498 L340 582 L366 576 L400 508 Z" fill="#F0B1C1"/>
+  <path d="M410 498 L460 582 L434 576 L400 508 Z" fill="#E39BB0"/>
+  <circle cx="400" cy="488" r="18" fill="#FFE8EE" stroke="#DF9AAE" stroke-width="1.8"/>
+</svg>

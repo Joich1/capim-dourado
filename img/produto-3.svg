@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" fill="none">
+  <defs>
+    <linearGradient id="bg3" x1="0" y1="0" x2="800" y2="800" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFDF8"/>
+      <stop offset="60%" stop-color="#FFF4DE"/>
+      <stop offset="100%" stop-color="#FFE8C4"/>
+    </linearGradient>
+    <linearGradient id="cylBody" x1="210" y1="340" x2="590" y2="620" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFDF9"/>
+      <stop offset="50%" stop-color="#F7E4CA"/>
+      <stop offset="100%" stop-color="#E2C39C"/>
+    </linearGradient>
+    <linearGradient id="cylLid" x1="192" y1="260" x2="608" y2="380" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFF9F0"/>
+      <stop offset="55%" stop-color="#FFE8C4"/>
+      <stop offset="100%" stop-color="#E7C897"/>
+    </linearGradient>
+    <filter id="sh3" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="16"/>
+    </filter>
+  </defs>
+
+  <rect width="800" height="800" fill="url(#bg3)"/>
+  <circle cx="400" cy="410" r="275" fill="#FFDDDD" fill-opacity="0.34"/>
+
+  <!-- Sombra -->
+  <ellipse cx="400" cy="616" rx="205" ry="38" fill="#8C6244" fill-opacity="0.2" filter="url(#sh3)"/>
+
+  <!-- Corpo cilíndrico (caixa chapeleira) -->
+  <path d="M210 340 L590 340 L590 580 C590 618 505 642 400 642 C295 642 210 618 210 580 Z" fill="url(#cylBody)" stroke="#D9BC96" stroke-width="2"/>
+  <!-- Faixa dourada na base -->
+  <path d="M210 546 C210 584 295 608 400 608 C505 608 590 584 590 546 L590 568 C590 606 505 630 400 630 C295 630 210 606 210 568 Z" fill="#C99645"/>
+  <!-- Sombra sob a tampa -->
+  <path d="M210 340 L590 340 L590 364 C590 398 505 422 400 422 C295 422 210 398 210 364 Z" fill="#B58E63" fill-opacity="0.2"/>
+
+  <!-- Tampa redonda -->
+  <path d="M192 270 L608 270 L608 336 C608 374 515 402 400 402 C285 402 192 374 192 336 Z" fill="url(#cylLid)" stroke="#D6B586" stroke-width="2"/>
+  <ellipse cx="400" cy="270" rx="208" ry="52" fill="#FFFDF8" stroke="#D9BC96" stroke-width="2"/>
+  <ellipse cx="400" cy="270" rx="184" ry="42" stroke="#C99645" stroke-width="1.5" stroke-dasharray="8 8" opacity="0.55"/>
+
+  <!-- Puxador/fita delicada no centro da tampa -->
+  <circle cx="400" cy="270" r="24" fill="#FFCED8" stroke="#E09FB0" stroke-width="1.8"/>
+  <circle cx="400" cy="270" r="9" fill="#FFFDF8"/>
+
+  <!-- Etiqueta frontal oval -->
+  <rect x="330" y="452" width="140" height="72" rx="36" fill="#FFFDF8" fill-opacity="0.9" stroke="#D9BC96" stroke-width="1.6"/>
+  <line x1="358" y1="482" x2="442" y2="482" stroke="#C99645" stroke-width="2" stroke-linecap="round"/>
+  <line x1="372" y1="500" x2="428" y2="500" stroke="#DFC0AA" stroke-width="2" stroke-linecap="round"/>
+</svg>

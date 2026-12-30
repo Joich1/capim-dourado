@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="800" y2="1000" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFF4DE"/>
+      <stop offset="55%" stop-color="#FFE8C4"/>
+      <stop offset="100%" stop-color="#FFDDDD"/>
+    </linearGradient>
+    <radialGradient id="sun" cx="70%" cy="22%" r="48%">
+      <stop offset="0%" stop-color="#FFFDF7" stop-opacity="0.95"/>
+      <stop offset="50%" stop-color="#FFE8C4" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#FFCED8" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="box1Front" x1="170" y1="620" x2="630" y2="850" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFF9F0"/>
+      <stop offset="100%" stop-color="#F2DCC2"/>
+    </linearGradient>
+    <linearGradient id="box1Lid" x1="150" y1="560" x2="650" y2="635" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFDF9"/>
+      <stop offset="100%" stop-color="#F6E3CA"/>
+    </linearGradient>
+    <linearGradient id="box2Front" x1="225" y1="420" x2="575" y2="590" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFE6EB"/>
+      <stop offset="100%" stop-color="#F4C2CE"/>
+    </linearGradient>
+    <linearGradient id="box2Lid" x1="210" y1="370" x2="590" y2="435" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFF2F5"/>
+      <stop offset="100%" stop-color="#FFCED8"/>
+    </linearGradient>
+    <linearGradient id="box3Front" x1="285" y1="275" x2="515" y2="395" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFF4DE"/>
+      <stop offset="100%" stop-color="#ECCFA1"/>
+    </linearGradient>
+    <linearGradient id="ribbonGold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F5DC9C"/>
+      <stop offset="50%" stop-color="#C89543"/>
+      <stop offset="100%" stop-color="#9A6A26"/>
+    </linearGradient>
+    <linearGradient id="ribbonRose" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFE4EA"/>
+      <stop offset="55%" stop-color="#FFCED8"/>
+      <stop offset="100%" stop-color="#E29BAE"/>
+    </linearGradient>
+    <linearGradient id="plinth" x1="120" y1="846" x2="680" y2="1000" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFF9F0"/>
+      <stop offset="100%" stop-color="#EBD3BB"/>
+    </linearGradient>
+    <filter id="softShadow" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="16"/>
+    </filter>
+  </defs>
+
+  <rect width="800" height="1000" fill="url(#bg)"/>
+  <rect width="800" height="1000" fill="url(#sun)"/>
+
+  <!-- Arco editorial de fundo -->
+  <path d="M118 846V380C118 224.26 244.26 98 400 98C555.74 98 682 224.26 682 380V846" fill="#FFFBF4" fill-opacity="0.44"/>
+  <path d="M154 846V386C154 250.14 264.14 140 400 140C535.86 140 646 250.14 646 386V846" stroke="#B6843A" stroke-opacity="0.18" stroke-width="1.5"/>
+
+  <!-- Ramo sutil de capim dourado atrás das caixas -->
+  <g stroke-linecap="round">
+    <path d="M265 480 C225 380 200 280 218 192" stroke="#C59347" stroke-width="3.5"/>
+    <path d="M540 490 C575 395 600 300 582 208" stroke="#C59347" stroke-width="3.5"/>
+    <ellipse cx="218" cy="192" rx="16" ry="38" transform="rotate(-12 218 192)" fill="#ECCB80"/>
+    <ellipse cx="582" cy="208" rx="16" ry="38" transform="rotate(14 582 208)" fill="#F1D592"/>
+    <circle cx="242" cy="272" r="10" fill="#FFCED8"/>
+    <circle cx="556" cy="285" r="9" fill="#FFCED8"/>
+  </g>
+
+  <!-- Sombra na base -->
+  <ellipse cx="400" cy="846" rx="255" ry="26" fill="#8C6244" fill-opacity="0.22" filter="url(#softShadow)"/>
+
+  <!-- CAIXA INFERIOR GRANDE (Creme Solar) -->
+  <g>
+    <rect x="176" y="616" width="448" height="228" rx="12" fill="url(#box1Front)" stroke="#DFC3A2" stroke-width="1.8"/>
+    <!-- Fita vertical dourada -->
+    <rect x="372" y="616" width="56" height="228" fill="url(#ribbonGold)"/>
+    <rect x="378" y="616" width="4" height="228" fill="#FFF3CF" opacity="0.55"/>
+    <!-- Sombra da tampa -->
+    <rect x="176" y="616" width="448" height="16" fill="#B89068" fill-opacity="0.16"/>
+    <!-- Tampa -->
+    <rect x="158" y="556" width="484" height="68" rx="12" fill="url(#box1Lid)" stroke="#DEC2A0" stroke-width="1.8"/>
+    <rect x="372" y="556" width="56" height="68" fill="url(#ribbonGold)"/>
+    <!-- Etiqueta minimalista -->
+    <rect x="218" y="694" width="116" height="66" rx="8" fill="#FFFFFF" fill-opacity="0.88" stroke="#E2C7A7" stroke-width="1.4"/>
+    <line x1="238" y1="719" x2="314" y2="719" stroke="#C99645" stroke-width="2" stroke-linecap="round"/>
+    <line x1="250" y1="736" x2="302" y2="736" stroke="#D9B7A2" stroke-width="2" stroke-linecap="round"/>
+  </g>
+
+  <!-- CAIXA DO MEIO (Blush / Pétala Rosé) -->
+  <g>
+    <ellipse cx="400" cy="558" rx="190" ry="12" fill="#8C6244" fill-opacity="0.18" filter="url(#softShadow)"/>
+    <rect x="234" y="424" width="332" height="134" rx="12" fill="url(#box2Front)" stroke="#E3AEBC" stroke-width="1.6"/>
+    <rect x="380" y="424" width="40" height="134" fill="#FFF8EE" opacity="0.92"/>
+    <rect x="234" y="424" width="332" height="14" fill="#BE7D8E" fill-opacity="0.16"/>
+    <!-- Tampa -->
+    <rect x="218" y="376" width="364" height="54" rx="12" fill="url(#box2Lid)" stroke="#E0A9B7" stroke-width="1.6"/>
+    <rect x="380" y="376" width="40" height="54" fill="#FFF8EE" opacity="0.95"/>
+    <!-- Detalhe pontilhado delicado -->
+    <line x1="250" y1="403" x2="362" y2="403" stroke="#FFFFFF" stroke-width="1.5" stroke-dasharray="6 8" opacity="0.65"/>
+    <line x1="438" y1="403" x2="550" y2="403" stroke="#FFFFFF" stroke-width="1.5" stroke-dasharray="6 8" opacity="0.65"/>
+  </g>
+
+  <!-- CAIXA SUPERIOR (Dourada suave) -->
+  <g>
+    <ellipse cx="400" cy="378" rx="128" ry="10" fill="#8C6244" fill-opacity="0.16" filter="url(#softShadow)"/>
+    <rect x="288" y="278" width="224" height="100" rx="10" fill="url(#box3Front)" stroke="#D9B67F" stroke-width="1.6"/>
+    <rect x="384" y="278" width="32" height="100" fill="url(#ribbonRose)"/>
+    <rect x="288" y="278" width="224" height="11" fill="#A67632" fill-opacity="0.16"/>
+    <!-- Tampa -->
+    <rect x="276" y="242" width="248" height="42" rx="10" fill="#FFF7E6" stroke="#D9B67F" stroke-width="1.6"/>
+    <rect x="384" y="242" width="32" height="42" fill="url(#ribbonRose)"/>
+
+    <!-- Laço de cetim rosé no topo -->
+    <path d="M398 242 C348 182 292 204 316 240 C336 266 382 252 398 242 Z" fill="url(#ribbonRose)" stroke="#DF9AAE" stroke-width="1.5"/>
+    <path d="M402 242 C452 182 508 204 484 240 C464 266 418 252 402 242 Z" fill="url(#ribbonRose)" stroke="#DF9AAE" stroke-width="1.5"/>
+    <path d="M392 242 C356 264 334 294 318 326 L342 322 C360 292 380 264 398 246 Z" fill="#F0B1C1"/>
+    <path d="M408 242 C444 264 466 294 482 326 L458 322 C440 292 420 264 402 246 Z" fill="#E69FB2"/>
+    <rect x="386" y="228" width="28" height="22" rx="9" fill="#FFE6EC" stroke="#DF9AAE" stroke-width="1.5"/>
+  </g>
+
+  <!-- Plinto / mesa -->
+  <path d="M96 846 L704 846 L748 1000 L52 1000 Z" fill="url(#plinth)"/>
+  <line x1="96" y1="846" x2="704" y2="846" stroke="#FFFFFF" stroke-opacity="0.75" stroke-width="2"/>
+</svg>

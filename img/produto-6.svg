@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" fill="none">
+  <defs>
+    <linearGradient id="bg6" x1="0" y1="0" x2="800" y2="800" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFF4DE"/>
+      <stop offset="50%" stop-color="#FFDDDD"/>
+      <stop offset="100%" stop-color="#FFE8C4"/>
+    </linearGradient>
+    <filter id="sh6" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="16"/>
+    </filter>
+  </defs>
+
+  <rect width="800" height="800" fill="url(#bg6)"/>
+  <circle cx="400" cy="420" r="275" fill="#FFFDF8" fill-opacity="0.45"/>
+
+  <!-- Sombra base -->
+  <ellipse cx="400" cy="638" rx="275" ry="26" fill="#8C6244" fill-opacity="0.2" filter="url(#sh6)"/>
+
+  <!-- Trio de caixas escalonadas -->
+  <!-- Caixa 1: esquerda (Blush) -->
+  <g>
+    <rect x="128" y="420" width="186" height="212" rx="12" fill="#FFE6EC" stroke="#E3AEBC" stroke-width="1.8"/>
+    <rect x="208" y="420" width="26" height="212" fill="#FFF8EE"/>
+    <rect x="116" y="382" width="210" height="44" rx="10" fill="#FFF4F7" stroke="#E3AEBC" stroke-width="1.8"/>
+    <rect x="208" y="382" width="26" height="44" fill="#FFF8EE"/>
+  </g>
+
+  <!-- Caixa 2: direita (Dourada / Pêssego) -->
+  <g>
+    <rect x="486" y="458" width="186" height="174" rx="12" fill="#FFE8C4" stroke="#D9B67F" stroke-width="1.8"/>
+    <rect x="566" y="458" width="26" height="174" fill="#FFCED8"/>
+    <rect x="474" y="420" width="210" height="44" rx="10" fill="#FFF4DE" stroke="#D9B67F" stroke-width="1.8"/>
+    <rect x="566" y="420" width="26" height="44" fill="#FFCED8"/>
+  </g>
+
+  <!-- Caixa 3: central mais alta (Creme Solar com laço) -->
+  <g>
+    <rect x="274" y="300" width="252" height="334" rx="14" fill="#FFFDF9" stroke="#DFC3A2" stroke-width="2"/>
+    <rect x="380" y="300" width="40" height="334" fill="#C99645"/>
+    <rect x="274" y="300" width="252" height="14" fill="#B89068" fill-opacity="0.16"/>
+    <rect x="256" y="246" width="288" height="60" rx="12" fill="#FFF9F0" stroke="#DFC3A2" stroke-width="2"/>
+    <rect x="380" y="246" width="40" height="60" fill="#C99645"/>
+    <!-- Laço central rosé -->
+    <path d="M396 246 C348 188 300 212 324 246 C344 272 380 260 396 246 Z" fill="#FFCED8" stroke="#DF9AAE" stroke-width="1.6"/>
+    <path d="M404 246 C452 188 500 212 476 246 C456 272 420 260 404 246 Z" fill="#FFCED8" stroke="#DF9AAE" stroke-width="1.6"/>
+    <rect x="384" y="232" width="32" height="22" rx="10" fill="#FFE8EE" stroke="#DF9AAE" stroke-width="1.6"/>
+  </g>
+</svg>

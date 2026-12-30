@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sobre Nós — Capim Dourado</title>
+    <meta name="description" content="Conheça a história, os valores e a paleta artesanal das caixas Capim Dourado.">
+    <link rel="shortcut icon" href="./icon/flower.png" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="main.css">
+</head>
+<body>
+    <div class="announcement">
+        Peças feitas à mão em pequenos lotes &middot; Caixas prontas para encantar
+    </div>
+
+    <header class="site-header">
+        <div class="container navbar">
+            <a href="index.html" class="brand" aria-label="Capim Dourado — Início">
+                <span class="brand-icon">
+                    <img src="./icon/flower.png" alt="">
+                </span>
+                <span class="brand-text">
+                    <span class="brand-name">Capim Dourado</span>
+                    <span class="brand-tag">Caixas Artesanais</span>
+                </span>
+            </a>
+
+            <nav class="nav-links" id="navLinks" aria-label="Navegação principal">
+                <a href="index.html" class="nav-link">Início</a>
+                <a href="index.html#produtos" class="nav-link">Produtos</a>
+                <a href="index.html#nossa-arte" class="nav-link">Nossa arte</a>
+                <a href="sobre.html" class="nav-link active">Sobre nós</a>
+            </nav>
+
+            <div class="nav-actions">
+                <button type="button" class="cart-btn" id="openCartBtn" aria-label="Abrir sacola">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/>
+                        <path d="M3 6h18"/>
+                        <path d="M16 10a4 4 0 0 1-8 0"/>
+                    </svg>
+                    <span class="cart-label">Sacola</span>
+                    <span class="cart-badge" id="cartBadge">0</span>
+                </button>
+                <button type="button" class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="navLinks">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="page-hero">
+            <div class="container">
+                <span class="eyebrow">Nossa História</span>
+                <h1>Caixas criadas para guardar <em>boas memórias</em></h1>
+                <p>
+                    A Capim Dourado nasceu do desejo de transformar o ato de presentear e organizar em uma experiência delicada, firme e inesquecível.
+                </p>
+            </div>
+        </section>
+
+        <section class="story-section">
+            <div class="container story-grid">
+                <div class="story-photo reveal">
+                    <img src="./img/hero-capim.svg" alt="Caixas presenteáveis artesanais empilhadas com laço rosé">
+                </div>
+
+                <div class="story-text reveal">
+                    <span class="eyebrow">Quem Somos</span>
+                    <h2 class="section-title">Um pequeno ateliê guiado pelo <em>carinho</em></h2>
+                    <p>
+                        Acreditamos que uma boa caixa faz parte da memória de quem recebe: ela antecipa o carinho, protege o que é especial e continua fazendo parte do lar depois.
+                    </p>
+                    <p>
+                        Inspirados nos tons suaves do entardecer, criamos caixas presenteáveis, cartonadas, com visor e kits organizadores em pequenas coleções. Cada unidade ganha dobras firmes, forração cuidadosa e fitas em creme, dourado e rosa pétala.
+                    </p>
+                    <div class="hero-buttons">
+                        <a href="index.html#produtos" class="btn btn-primary">Ver nossa coleção</a>
+                        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="btn btn-blush">Seguir @Capim_douorado</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="values-section">
+            <div class="container">
+                <div class="reveal">
+                    <span class="eyebrow">Nossos Valores</span>
+                    <h2 class="section-title">O que guia cada <em>criação</em></h2>
+                </div>
+                <div class="values-grid reveal">
+                    <article class="value-card">
+                        <h3>Cartonagem firme</h3>
+                        <p>Usamos papelão rígido e papéis selecionados para entregar caixas bonitas, estruturadas e duráveis.</p>
+                    </article>
+                    <article class="value-card">
+                        <h3>Acabamento artesanal</h3>
+                        <p>Cada dobra, tampa e fita passa pelas nossas mãos em pequenas séries para manter o capricho em cada unidade.</p>
+                    </article>
+                    <article class="value-card">
+                        <h3>Afeto nos detalhes</h3>
+                        <p>Tons suaves, encaixe pensado e laços delicados para transformar qualquer presente ou cantinho organizado.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="products-section">
+            <div class="container reveal">
+                <span class="eyebrow">Identidade Visual</span>
+                <h2 class="section-title">Nossa <em>paleta</em></h2>
+                <p class="section-lead" style="margin-top: 8px;">
+                    Cores quentes e delicadas que traduzem a leveza e o aconchego da Capim Dourado.
+                </p>
+
+                <div class="palette-grid">
+                    <div class="swatch-card">
+                        <div class="swatch-color" style="background-color: #FFE8C4;"></div>
+                        <div class="swatch-info">
+                            <strong>Luz Dourada</strong>
+                            <span>#FFE8C4</span>
+                        </div>
+                    </div>
+                    <div class="swatch-card">
+                        <div class="swatch-color" style="background-color: #FFF4DE;"></div>
+                        <div class="swatch-info">
+                            <strong>Creme Solar</strong>
+                            <span>#FFF4DE</span>
+                        </div>
+                    </div>
+                    <div class="swatch-card">
+                        <div class="swatch-color" style="background-color: #FFDDDD;"></div>
+                        <div class="swatch-info">
+                            <strong>Blush Suave</strong>
+                            <span>#FFDDDD</span>
+                        </div>
+                    </div>
+                    <div class="swatch-card">
+                        <div class="swatch-color" style="background-color: #FFCED8;"></div>
+                        <div class="swatch-info">
+                            <strong>Pétala Rosé</strong>
+                            <span>#FFCED8</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="index.html" class="brand">
+                        <span class="brand-icon">
+                            <img src="./icon/flower.png" alt="">
+                        </span>
+                        <span class="brand-text">
+                            <span class="brand-name">Capim Dourado</span>
+                            <span class="brand-tag">Caixas Artesanais</span>
+                        </span>
+                    </a>
+                    <p>
+                        Caixas presenteáveis e organizadoras feitas à mão para transformar entregas, surpresas e lembranças em momentos inesquecíveis.
+                    </p>
+                    <div class="social-row">
+                        <a class="social-icon" href="https://instagram.com" target="_blank" rel="noopener noreferrer" title="@Capim_douorado" aria-label="Instagram Capim Dourado">
+                            <img src="./icon/instagram.png" alt="Instagram">
+                        </a>
+                        <a class="social-icon" href="https://github.com/Joich1" target="_blank" rel="noopener noreferrer" title="@Joich1" aria-label="GitHub Joich1">
+                            <img src="./icon/github.png" alt="GitHub">
+                        </a>
+                    </div>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Navegação</h4>
+                    <div class="footer-links">
+                        <a href="index.html">Início</a>
+                        <a href="index.html#produtos">Nossos produtos</a>
+                        <a href="index.html#nossa-arte">Nossa arte</a>
+                        <a href="sobre.html">Sobre nós</a>
+                    </div>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Atendimento</h4>
+                    <div class="footer-links">
+                        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer">@Capim_douorado</a>
+                        <span>Encomendas personalizadas</span>
+                        <span>Envio para todo o Brasil</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <span>&copy; 2026 Capim Dourado. Todos os direitos reservados.</span>
+                <span>Feito com carinho e tons suaves.</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Drawer da Sacola -->
+    <div class="drawer-backdrop" id="drawerBackdrop"></div>
+    <aside class="drawer" id="cartDrawer" aria-label="Sua sacola">
+        <div class="drawer-header">
+            <h3>Sua sacola</h3>
+            <button type="button" class="drawer-close" id="drawerClose" aria-label="Fechar sacola">&times;</button>
+        </div>
+        <div class="drawer-body" id="drawerBody"></div>
+        <div class="drawer-footer">
+            <div class="drawer-total">
+                <span>Subtotal</span>
+                <strong id="cartSubtotal">R$ 0,00</strong>
+            </div>
+            <button type="button" class="btn btn-primary" id="checkoutBtn">Copiar resumo do pedido</button>
+        </div>
+    </aside>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>

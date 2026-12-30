@@ -3,111 +3,306 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <title>Capim Dourado — Caixas Artesanais &amp; Presentes</title>
+    <meta name="description" content="Caixas presenteáveis, cartonadas e organizadoras feitas à mão com acabamento delicado, laços suaves e carinho em cada detalhe.">
     <link rel="shortcut icon" href="./icon/flower.png" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="main.css">
-    <title>Capim Dourado</title>
 </head>
 <body>
-    <header>
-        <nav class="navbar bg-body-tertiary">
-            <div class="container-fluid">
-                <a href="index.html" class="navbar-brand">
-                    <img src="./icon/flower.png" alt="Capim dourado" height="30" width="30">
-                </a>
-                <div class="containerr">
-                    <a href="#produtos" class="nav-link">Produtos</a>
-                    <a href="sobre.html" class="nav-link">Sobre nós!</a>
-                </div>
+    <div class="announcement">
+        Peças feitas à mão em pequenos lotes &middot; Caixas prontas para encantar
+    </div>
+
+    <header class="site-header">
+        <div class="container navbar">
+            <a href="index.html" class="brand" aria-label="Capim Dourado — Início">
+                <span class="brand-icon">
+                    <img src="./icon/flower.png" alt="">
+                </span>
+                <span class="brand-text">
+                    <span class="brand-name">Capim Dourado</span>
+                    <span class="brand-tag">Caixas Artesanais</span>
+                </span>
+            </a>
+
+            <nav class="nav-links" id="navLinks" aria-label="Navegação principal">
+                <a href="#inicio" class="nav-link active">Início</a>
+                <a href="#produtos" class="nav-link">Produtos</a>
+                <a href="#nossa-arte" class="nav-link">Nossa arte</a>
+                <a href="sobre.html" class="nav-link">Sobre nós</a>
+            </nav>
+
+            <div class="nav-actions">
+                <button type="button" class="cart-btn" id="openCartBtn" aria-label="Abrir sacola">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/>
+                        <path d="M3 6h18"/>
+                        <path d="M16 10a4 4 0 0 1-8 0"/>
+                    </svg>
+                    <span class="cart-label">Sacola</span>
+                    <span class="cart-badge" id="cartBadge">0</span>
+                </button>
+                <button type="button" class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="navLinks">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
             </div>
-        </nav>
+        </div>
     </header>
 
     <main>
-        <section id="teste">
-            <h2>teste</h2>
+        <!-- Hero -->
+        <section class="hero" id="inicio">
+            <div class="container hero-grid">
+                <div class="hero-copy">
+                    <span class="eyebrow">Coleção Artesanal 2026</span>
+                    <h1 class="hero-title">
+                        Caixas feitas para <em>encantar</em> ao abrir
+                    </h1>
+                    <p class="hero-description">
+                        Caixas presenteáveis, cartonadas e organizadoras feitas à mão em tons suaves, com acabamento firme, laços delicados e carinho em cada dobra.
+                    </p>
+                    <div class="hero-buttons">
+                        <a href="#produtos" class="btn btn-primary">Ver caixas</a>
+                        <a href="sobre.html" class="btn btn-soft">Conhecer nossa história</a>
+                    </div>
+                    <div class="hero-highlights">
+                        <div class="hero-stat">
+                            <strong>100%</strong>
+                            <span>Feito à mão</span>
+                        </div>
+                        <div class="hero-stat">
+                            <strong>Firme</strong>
+                            <span>Cartonagem fina</span>
+                        </div>
+                        <div class="hero-stat">
+                            <strong>Sob medida</strong>
+                            <span>Para presentes</span>
+                        </div>
+                    </div>
+                </div>
 
-            teste
-            #FFE8C4
-            FFF4DE
-            FFDDDD
-            FFCED8
+                <div class="hero-visual">
+                    <div class="hero-arch-wrap">
+                        <div class="hero-arch">
+                            <img src="./img/hero-capim.svg" alt="Composição de caixas presenteáveis artesanais empilhadas com laço rosé">
+                        </div>
+                        <div class="hero-floating-card">
+                            <span class="hero-floating-icon">
+                                <img src="./icon/flower.png" alt="">
+                            </span>
+                            <div>
+                                <strong>Edição de Estação</strong>
+                                <span>Lotes limitados com acabamento único</span>
+                            </div>
+                        </div>
+                        <div class="hero-petal-dot">
+                            Feito<br>com amor
+                        </div>
+                    </div>
+                </div>
+            </div>
         </section>
 
+        <!-- Faixa editorial -->
+        <div class="ribbon" aria-hidden="true">
+            <div class="ribbon-track">
+                <span>Cartonagem artesanal</span>
+                <span class="ribbon-sep">✦</span>
+                <span>Caixas para presente</span>
+                <span class="ribbon-sep">✦</span>
+                <span>Delicadeza em cada dobra</span>
+                <span class="ribbon-sep">✦</span>
+                <span>Capim Dourado</span>
+            </div>
+        </div>
 
-
-
-        <section class="produtos" id="produtos">
-            <h1>Nossos produtos</h1>
-
-            <div class="grade-produtos">
-                <article class="card">
-                    <img class="foto-produto" src="./icon/flower.png" alt="Produto 1">
-                    <div class="info-produto">
-                        <h2>Produto 1</h2>
-                        <p>Descrição rápida do produto.</p>
-                        <p class="preco">R$ 32,00</p>
-                        <a class="botao" href="#">Ver produto</a>
+        <!-- Produtos -->
+        <section class="products-section" id="produtos">
+            <div class="container">
+                <div class="products-header reveal">
+                    <div class="products-heading">
+                        <span class="eyebrow">Vitrine de Caixas</span>
+                        <h2 class="section-title">Nossas <em>caixas</em></h2>
+                        <p class="section-lead">
+                            Escolha seus modelos favoritos e monte sua sacola com praticidade.
+                        </p>
                     </div>
-                </article>
 
-                <article class="card">
-                    <img class="foto-produto" src="./icon/flower.png" alt="Produto 2">
-                    <div class="info-produto">
-                        <h2>Produto 2</h2>
-                        <p>Descrição rápida do produto.</p>
-                        <p class="preco">R$ 32,00</p>
-                        <a class="botao" href="#">Ver produto</a>
+                    <div class="filter-pills" role="tablist" aria-label="Filtrar caixas por categoria">
+                        <button type="button" class="filter-btn active" data-category="Todos">Todos</button>
+                        <button type="button" class="filter-btn" data-category="Presentes">Presentes</button>
+                        <button type="button" class="filter-btn" data-category="Organizadoras">Organizadoras</button>
+                        <button type="button" class="filter-btn" data-category="Kits">Kits</button>
                     </div>
-                </article>
+                </div>
 
-                <article class="card">
-                    <img class="foto-produto" src="./icon/flower.png" alt="Produto 3">
-                    <div class="info-produto">
-                        <h2>Produto 3</h2>
-                        <p>Descrição rápida do produto.</p>
-                        <p class="preco">R$ 32,00</p>
-                        <a class="botao" href="#">Ver produto</a>
-                    </div>
-                </article>
+                <div class="products-grid" id="productsGrid">
+                    <!-- Preenchido via script.js -->
+                </div>
+            </div>
+        </section>
 
-                <article class="card">
-                    <img class="foto-produto" src="./icon/flower.png" alt="Produto 4">
-                    <div class="info-produto">
-                        <h2>Produto 4</h2>
-                        <p>Descrição rápida do produto.</p>
-                        <p class="preco">R$ 32,00</p>
-                        <a class="botao" href="#">Ver produto</a>
-                    </div>
-                </article>
+        <!-- Nossa Arte -->
+        <section class="craft-section" id="nossa-arte">
+            <div class="container craft-grid">
+                <div class="craft-intro reveal">
+                    <span class="eyebrow">Processo &amp; Cuidado</span>
+                    <h2 class="section-title">Cada caixa carrega <em>cuidado</em> e acabamento</h2>
+                    <p class="section-lead">
+                        Produzimos cada modelo em pequenos lotes para garantir encaixe perfeito, papel firme e um visual memorável antes mesmo de abrir o presente.
+                    </p>
+                    <a href="sobre.html" class="btn btn-outline">Saiba mais sobre nós</a>
+                </div>
 
-                <article class="card">
-                    <img class="foto-produto" src="./icon/flower.png" alt="Produto 5">
-                    <div class="info-produto">
-                        <h2>Produto 5</h2>
-                        <p>Descrição rápida do produto.</p>
-                        <p class="preco">R$ 32,00</p>
-                        <a class="botao" href="#">Ver produto</a>
-                    </div>
-                </article>
+                <div class="craft-pillars reveal">
+                    <article class="pillar-card">
+                        <span class="pillar-num">01</span>
+                        <div>
+                            <h3>Papelão rígido e papéis nobres</h3>
+                            <p>Estrutura resistente com revestimento em tons creme, pêssego e blush para durar muito além do presente.</p>
+                        </div>
+                    </article>
+                    <article class="pillar-card">
+                        <span class="pillar-num">02</span>
+                        <div>
+                            <h3>Dobra e forração manual</h3>
+                            <p>Cada canto, tampa e visor é montado à mão com atenção milimétrica aos detalhes e acabamento limpo.</p>
+                        </div>
+                    </article>
+                    <article class="pillar-card">
+                        <span class="pillar-num">03</span>
+                        <div>
+                            <h3>Laços e envio protegido</h3>
+                            <p>Suas caixas chegam prontas para uso, bem embaladas e acompanhadas de fitas delicadas que valorizam o momento.</p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
 
-                <article class="card">
-                    <img class="foto-produto" src="./icon/flower.png" alt="Produto 6">
-                    <div class="info-produto">
-                        <h2>Produto 6</h2>
-                        <p>Descrição rápida do produto.</p>
-                        <p class="preco">R$ 32,00</p>
-                        <a class="botao" href="#">Ver produto</a>
+        <!-- Newsletter -->
+        <section class="newsletter-section" id="contato">
+            <div class="container">
+                <div class="newsletter-card reveal">
+                    <div class="newsletter-copy">
+                        <span class="eyebrow">Fique por perto</span>
+                        <h2 class="section-title">Receba novidades da <em>estação</em></h2>
+                        <p class="section-lead">
+                            Lançamentos em pequenos lotes, ideias de presentes e bastidores do nosso ateliê direto no seu e-mail.
+                        </p>
                     </div>
-                </article>
+                    <form class="newsletter-form" id="newsletterForm">
+                        <input type="email" id="newsletterEmail" placeholder="Seu melhor e-mail" aria-label="Seu melhor e-mail" required>
+                        <button type="submit" class="btn btn-primary">Quero receber</button>
+                        <span class="newsletter-feedback" id="newsletterFeedback" aria-live="polite"></span>
+                    </form>
+                </div>
             </div>
         </section>
     </main>
 
-    <footer class="rodape">
-        
-        <p>&copy; 2026 Capim Dourado. Todos os direitos reservados.</p>
-        <p> <a class="imgfooter" href="instagram.com" title="@Capim_douorado"><img class="imgfooter" src="./icon/instagram.png" width="15" height="15"></a> <a href="github.com/Joich1"><img src="./icon/github.png" title="@Joich1" width="15" height="15"></a> </p>
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="index.html" class="brand">
+                        <span class="brand-icon">
+                            <img src="./icon/flower.png" alt="">
+                        </span>
+                        <span class="brand-text">
+                            <span class="brand-name">Capim Dourado</span>
+                            <span class="brand-tag">Caixas Artesanais</span>
+                        </span>
+                    </a>
+                    <p>
+                        Caixas presenteáveis e organizadoras feitas à mão para transformar entregas, surpresas e lembranças em momentos inesquecíveis.
+                    </p>
+                    <div class="social-row">
+                        <a class="social-icon" href="https://instagram.com" target="_blank" rel="noopener noreferrer" title="@Capim_douorado" aria-label="Instagram Capim Dourado">
+                            <img src="./icon/instagram.png" alt="Instagram">
+                        </a>
+                        <a class="social-icon" href="https://github.com/Joich1" target="_blank" rel="noopener noreferrer" title="@Joich1" aria-label="GitHub Joich1">
+                            <img src="./icon/github.png" alt="GitHub">
+                        </a>
+                    </div>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Navegação</h4>
+                    <div class="footer-links">
+                        <a href="#inicio">Início</a>
+                        <a href="#produtos">Nossos produtos</a>
+                        <a href="#nossa-arte">Nossa arte</a>
+                        <a href="sobre.html">Sobre nós</a>
+                    </div>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Atendimento</h4>
+                    <div class="footer-links">
+                        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer">@Capim_douorado</a>
+                        <span>Encomendas personalizadas</span>
+                        <span>Envio para todo o Brasil</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <span>&copy; 2026 Capim Dourado. Todos os direitos reservados.</span>
+                <span>Feito com carinho e tons suaves.</span>
+            </div>
+        </div>
     </footer>
+
+    <!-- Modal de Produto -->
+    <div class="modal-backdrop" id="productModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal-dialog">
+            <button type="button" class="modal-close" id="modalClose" aria-label="Fechar detalhes">&times;</button>
+            <div class="modal-media">
+                <img id="modalImage" src="./img/produto-1.svg" alt="">
+            </div>
+            <div class="modal-content">
+                <span class="modal-category" id="modalCategory">Categoria</span>
+                <h2 class="modal-title" id="modalTitle">Produto</h2>
+                <div class="modal-price" id="modalPrice">R$ 0,00</div>
+                <p class="modal-desc" id="modalDesc"></p>
+                <div class="modal-details" id="modalDetails"></div>
+                <div class="modal-actions">
+                    <div class="qty-control" aria-label="Quantidade">
+                        <button type="button" id="modalQtyMinus" aria-label="Diminuir quantidade">−</button>
+                        <span id="modalQtyValue">1</span>
+                        <button type="button" id="modalQtyPlus" aria-label="Aumentar quantidade">+</button>
+                    </div>
+                    <button type="button" class="btn btn-primary" id="modalAddBtn">Adicionar à sacola</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Drawer da Sacola -->
+    <div class="drawer-backdrop" id="drawerBackdrop"></div>
+    <aside class="drawer" id="cartDrawer" aria-label="Sua sacola">
+        <div class="drawer-header">
+            <h3>Sua sacola</h3>
+            <button type="button" class="drawer-close" id="drawerClose" aria-label="Fechar sacola">&times;</button>
+        </div>
+        <div class="drawer-body" id="drawerBody"></div>
+        <div class="drawer-footer">
+            <div class="drawer-total">
+                <span>Subtotal</span>
+                <strong id="cartSubtotal">R$ 0,00</strong>
+            </div>
+            <button type="button" class="btn btn-primary" id="checkoutBtn">Copiar resumo do pedido</button>
+        </div>
+    </aside>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="script.js"></script>
 </body>
 </html>

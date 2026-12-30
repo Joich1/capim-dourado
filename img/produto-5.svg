@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" fill="none">
+  <defs>
+    <linearGradient id="bg5" x1="0" y1="0" x2="800" y2="800" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFF4DE"/>
+      <stop offset="55%" stop-color="#FFE8C4"/>
+      <stop offset="100%" stop-color="#FFDDDD"/>
+    </linearGradient>
+    <linearGradient id="box5" x1="190" y1="180" x2="610" y2="640" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFDF9"/>
+      <stop offset="100%" stop-color="#EED8BE"/>
+    </linearGradient>
+    <linearGradient id="silk" x1="250" y1="260" x2="550" y2="540" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFF2F5"/>
+      <stop offset="50%" stop-color="#FFE0E7"/>
+      <stop offset="100%" stop-color="#FFD1DC"/>
+    </linearGradient>
+    <filter id="sh5" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="16"/>
+    </filter>
+  </defs>
+
+  <rect width="800" height="800" fill="url(#bg5)"/>
+  <!-- Sombra da caixa vista de cima -->
+  <rect x="208" y="176" width="400" height="476" rx="24" fill="#8C6244" fill-opacity="0.18" filter="url(#sh5)"/>
+
+  <!-- Tampa cartonada com visor em arco -->
+  <rect x="196" y="160" width="408" height="480" rx="24" fill="url(#box5)" stroke="#DEC3A4" stroke-width="2.2"/>
+
+  <!-- Visor transparente em arco -->
+  <path d="M256 544 V360 C256 280.47 320.47 216 400 216 C479.53 216 544 280.47 544 360 V544 Z" fill="url(#silk)" stroke="#D9B98E" stroke-width="2"/>
+
+  <!-- Papel de seda / detalhes internos visíveis no visor -->
+  <path d="M256 460 Q330 420 400 470 T544 452 L544 544 L256 544 Z" fill="#FFFFFF" fill-opacity="0.55"/>
+  <path d="M256 498 Q340 468 425 508 T544 490 L544 544 L256 544 Z" fill="#FFE8C4" fill-opacity="0.65"/>
+
+  <!-- Raminho dourado dentro do visor -->
+  <g stroke-linecap="round">
+    <path d="M352 466 C375 390 405 330 448 282" stroke="#B6843A" stroke-width="3.5"/>
+    <ellipse cx="445" cy="285" rx="18" ry="42" transform="rotate(38 445 285)" fill="#E9C77E"/>
+    <circle cx="390" cy="378" r="14" fill="#FFCED8"/>
+    <circle cx="408" cy="355" r="9" fill="#FFF7DE"/>
+  </g>
+
+  <!-- Reflexo diagonal no visor de acetato -->
+  <path d="M276 280 L344 218 L398 218 L256 350 L256 300 Z" fill="#FFFFFF" fill-opacity="0.45"/>
+
+  <!-- Cinta fina na base da caixa -->
+  <rect x="196" y="576" width="408" height="22" fill="#C99645"/>
+</svg>
