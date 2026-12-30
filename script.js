@@ -40,7 +40,7 @@ const PRODUCTS = [
         price: 54.00,
         image: './img/produto-4.svg',
         shortDesc: 'Conjunto com 2 caixas combinadas em creme solar e blush para compor presentes.',
-        fullDesc: 'Duas caixas de tamanhos complementares que conversam entre si na paleta da marca. Ótima opção para quem quer empilhar, organizar ou montar duas entregas harmoniosas.',
+        fullDesc: 'Duas caixas de tamanhos complementares que conversam entre si nos tons suaves da marca. Ótima opção para quem quer empilhar, organizar ou montar duas entregas harmoniosas.',
         details: 'Contém 2 unidades (P e M) · Papelão cartonado de alta gramatura.'
     },
     {

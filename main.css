@@ -868,45 +868,6 @@ main {
 }
 
 /* =========================================================
-   Paleta / Essência (Sobre)
-   ========================================================= */
-.palette-grid {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 18px;
-    margin-top: 32px;
-}
-
-.swatch-card {
-    border-radius: var(--radius-md);
-    overflow: hidden;
-    background-color: var(--surface);
-    border: 1px solid var(--line);
-    box-shadow: var(--shadow-sm);
-}
-
-.swatch-color {
-    height: 110px;
-}
-
-.swatch-info {
-    padding: 14px 16px;
-}
-
-.swatch-info strong {
-    display: block;
-    font-family: var(--font-serif);
-    font-size: 19px;
-    color: var(--ink);
-}
-
-.swatch-info span {
-    font-size: 12px;
-    color: var(--ink-muted);
-    letter-spacing: 0.05em;
-}
-
-/* =========================================================
    CTA / Newsletter
    ========================================================= */
 .newsletter-section {
@@ -1528,10 +1489,6 @@ main {
 
     .values-grid {
         grid-template-columns: 1fr;
-    }
-
-    .palette-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     .footer-grid {
