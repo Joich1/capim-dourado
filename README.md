@@ -9,7 +9,7 @@ Site vitrine da **Capim Dourado**, loja de caixas presenteáveis, cartonadas e o
 - Sistema de favoritos (coração nos cards) salvo no `localStorage`
 - Modal de detalhes com escolha da cor do laço, mensagem opcional para cartãozinho e seletor de quantidade
 - Sacola lateral com variantes personalizadas, botão de limpar sacola, cálculo de subtotal e persistência em `localStorage`
-- Botão para copiar o resumo completo do pedido pronto para enviar pelo Instagram (`@Capim_douorado`)
+- Botões lado a lado na sacola para enviar o pedido direto no **WhatsApp** ou copiar o resumo (configure `WHATSAPP_NUMBER` em `script.js` se quiser direcionar para o número da loja)
 - Seção de perguntas frequentes (FAQ) em acordeão, scroll spy no menu, inclinação 3D suave nos cards e botão voltar ao topo
 - Página **Sobre nós** com a história e os valores da marca
 - Layout responsivo para desktop, tablet e celular

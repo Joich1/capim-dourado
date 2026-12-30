@@ -64,6 +64,9 @@ const PRODUCTS = [
 
 const CART_KEY = 'capim_dourado_sacola_v2';
 const FAV_KEY = 'capim_dourado_favs_v1';
+// Coloque seu número com DDI + DDD (ex: '5511999999999').
+// Se ficar vazio, abre o WhatsApp para escolher o contato.
+const WHATSAPP_NUMBER = '';
 
 const formatBRL = (value) =>
     value.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
@@ -499,6 +502,7 @@ function renderCart() {
     const body = document.getElementById('drawerBody');
     const subtotalEl = document.getElementById('cartSubtotal');
     const checkoutBtn = document.getElementById('checkoutBtn');
+    const whatsappBtn = document.getElementById('whatsappBtn');
     const clearBtn = document.getElementById('clearCartBtn');
 
     const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
@@ -515,6 +519,7 @@ function renderCart() {
         `;
         subtotalEl.textContent = formatBRL(0);
         if (checkoutBtn) checkoutBtn.disabled = true;
+        if (whatsappBtn) whatsappBtn.disabled = true;
         if (clearBtn) clearBtn.hidden = true;
         return;
     }
@@ -551,6 +556,7 @@ function renderCart() {
 
     subtotalEl.textContent = formatBRL(total);
     if (checkoutBtn) checkoutBtn.disabled = false;
+    if (whatsappBtn) whatsappBtn.disabled = false;
     if (clearBtn) clearBtn.hidden = false;
 
     body.querySelectorAll('[data-cart-minus]').forEach((btn) =>
@@ -576,6 +582,24 @@ function closeCartDrawer() {
     document.body.style.overflow = '';
 }
 
+function buildOrderSummary() {
+    const lines = cart
+        .map((item) => {
+            const p = PRODUCTS.find((x) => x.id === item.id);
+            if (!p) return '';
+            const ribbon = item.ribbon || 'Dourado';
+            const notePart = item.note ? ` | Cartão: "${item.note}"` : '';
+            return `${item.qty}x ${p.name} (Laço: ${ribbon}${notePart}) — ${formatBRL(p.price * item.qty)}`;
+        })
+        .filter(Boolean)
+        .join('\n');
+    const total = cart.reduce((sum, item) => {
+        const p = PRODUCTS.find((x) => x.id === item.id);
+        return sum + (p ? p.price * item.qty : 0);
+    }, 0);
+    return `Olá! Gostaria de encomendar na Capim Dourado:\n${lines}\nTotal: ${formatBRL(total)}`;
+}
+
 function initCartDrawer() {
     document.getElementById('openCartBtn')?.addEventListener('click', openCartDrawer);
     document.getElementById('drawerClose')?.addEventListener('click', closeCartDrawer);
@@ -590,26 +614,20 @@ function initCartDrawer() {
 
     document.getElementById('checkoutBtn')?.addEventListener('click', () => {
         if (!cart.length) return;
-        const lines = cart
-            .map((item) => {
-                const p = PRODUCTS.find((x) => x.id === item.id);
-                if (!p) return '';
-                const ribbon = item.ribbon || 'Dourado';
-                const notePart = item.note ? ` | Cartão: "${item.note}"` : '';
-                return `${item.qty}x ${p.name} (Laço: ${ribbon}${notePart}) — ${formatBRL(p.price * item.qty)}`;
-            })
-            .filter(Boolean)
-            .join('\n');
-        const total = cart.reduce((sum, item) => {
-            const p = PRODUCTS.find((x) => x.id === item.id);
-            return sum + (p ? p.price * item.qty : 0);
-        }, 0);
-        const text = `Olá! Gostaria de encomendar na Capim Dourado:\n${lines}\nTotal: ${formatBRL(total)}`;
-
+        const text = buildOrderSummary();
         if (navigator.clipboard?.writeText) {
             navigator.clipboard.writeText(text).catch(() => {});
         }
-        showToast('Resumo do pedido copiado! Envie pelo @Capim_douorado');
+        showToast('Resumo do pedido copiado!');
+    });
+
+    document.getElementById('whatsappBtn')?.addEventListener('click', () => {
+        if (!cart.length) return;
+        const text = encodeURIComponent(buildOrderSummary());
+        const base = WHATSAPP_NUMBER
+            ? `https://wa.me/${WHATSAPP_NUMBER.replace(/\D/g, '')}`
+            : 'https://wa.me/';
+        window.open(`${base}?text=${text}`, '_blank', 'noopener,noreferrer');
     });
 
     document.addEventListener('keydown', (e) => {
