@@ -2035,3 +2035,208 @@ main {
     transform: none;
     box-shadow: none;
 }
+
+/* =========================================================
+   Galeria do Modal (Fotos + Vídeo) & Card Único em Destaque
+   ========================================================= */
+.products-grid.single-item {
+    grid-template-columns: 1fr;
+}
+
+.products-grid.single-item .product-card {
+    display: grid;
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+    align-items: stretch;
+    max-width: 920px;
+    margin: 0 auto;
+}
+
+.products-grid.single-item .product-media {
+    aspect-ratio: 4 / 3;
+    height: 100%;
+    min-height: 360px;
+}
+
+.products-grid.single-item .product-body {
+    padding: 36px 40px;
+    justify-content: center;
+    gap: 12px;
+}
+
+.products-grid.single-item .product-title {
+    font-size: clamp(2rem, 3.2vw, 2.55rem);
+}
+
+.products-grid.single-item .product-desc {
+    flex: 0;
+    font-size: 15px;
+    line-height: 1.65;
+}
+
+.product-meta-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 2px;
+}
+
+.meta-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 11px;
+    border-radius: var(--radius-pill);
+    background-color: var(--cream);
+    border: 1px solid var(--line);
+    font-size: 11.5px;
+    font-weight: 500;
+    color: var(--ink-soft);
+}
+
+/* Galeria dentro do modal */
+.modal-media {
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 16px;
+    gap: 12px;
+    background: linear-gradient(160deg, var(--cream), #f5e6d2);
+}
+
+.modal-stage {
+    position: relative;
+    flex: 1;
+    width: 100%;
+    min-height: 380px;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    background-color: #203142;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-stage img,
+.modal-stage video {
+    width: 100%;
+    height: 100%;
+    max-height: 500px;
+    object-fit: cover;
+    display: block;
+}
+
+.modal-stage video {
+    background-color: #16222e;
+    object-fit: contain;
+}
+
+.modal-stage [hidden],
+.modal-thumbs[hidden],
+.gallery-nav[hidden] {
+    display: none !important;
+}
+
+.gallery-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background-color: rgba(255, 252, 247, 0.9);
+    border: 1px solid var(--line);
+    color: var(--ink);
+    font-size: 22px;
+    line-height: 1;
+    display: grid;
+    place-items: center;
+    box-shadow: var(--shadow-sm);
+    transition: background-color var(--transition), transform var(--transition);
+}
+
+.gallery-nav:hover {
+    background-color: var(--surface);
+    transform: translateY(-50%) scale(1.08);
+}
+
+.gallery-prev {
+    left: 10px;
+}
+
+.gallery-next {
+    right: 10px;
+}
+
+.modal-thumbs {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+    width: 100%;
+}
+
+.thumb-btn {
+    position: relative;
+    aspect-ratio: 1 / 1;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 2px solid transparent;
+    background-color: #203142;
+    opacity: 0.72;
+    transition: opacity var(--transition), border-color var(--transition), transform var(--transition);
+}
+
+.thumb-btn:hover {
+    opacity: 0.95;
+}
+
+.thumb-btn.active {
+    opacity: 1;
+    border-color: var(--gold-deep);
+    box-shadow: 0 0 0 2px var(--cream);
+}
+
+.thumb-btn img,
+.thumb-btn video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    pointer-events: none;
+}
+
+.thumb-play {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    background-color: rgba(20, 30, 42, 0.42);
+    color: #fffcf7;
+    font-size: 18px;
+}
+
+@media (max-width: 780px) {
+    .products-grid.single-item .product-card {
+        grid-template-columns: 1fr;
+    }
+
+    .products-grid.single-item .product-media {
+        min-height: 280px;
+    }
+
+    .products-grid.single-item .product-body {
+        padding: 24px 22px 26px;
+    }
+
+    .modal-media {
+        height: auto;
+        padding: 12px;
+    }
+
+    .modal-stage {
+        min-height: 250px;
+        height: 270px;
+    }
+
+    .modal-stage img,
+    .modal-stage video {
+        object-fit: contain;
+    }
+}

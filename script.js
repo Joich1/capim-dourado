@@ -1,69 +1,43 @@
 
 const PRODUCTS = [
     {
-        id: 'caixa-laco-petala',
-        name: 'Caixa Laço Pétala',
-        category: 'Presentes',
-        price: 32.00,
-        image: './img/produto-1.svg',
-        shortDesc: 'Caixa rígida blush com fita e laço dourado, ideal para presentes delicados.',
-        fullDesc: 'Nossa caixa clássica em tom rosa pétala combina estrutura firme com fita de cetim dourada. Perfeita para lembranças, doces finos, kits de presente e datas especiais.',
-        details: 'Medidas aproximadas: 20 × 20 × 10 cm · Papelão rígido revestido · Acompanha laço.'
-    },
-    {
-        id: 'caixa-buque-aurora',
-        name: 'Caixa Buquê Aurora',
-        category: 'Presentes',
-        price: 46.00,
-        image: './img/produto-2.svg',
-        shortDesc: 'Caixa retangular creme com laço rosé, pensada para flores, mimos e surpresas.',
-        fullDesc: 'Desenvolvida para valorizar arranjos, cestas afetivas e kits especiais. A base baixa e estruturada mantém tudo no lugar com um acabamento leve e elegante.',
-        details: 'Medidas aproximadas: 28 × 18 × 11 cm · Tampa removível · Fita de cetim rosé.'
-    },
-    {
-        id: 'caixa-redonda-dourada',
-        name: 'Caixa Redonda Dourada',
-        category: 'Organizadoras',
-        price: 38.00,
-        image: './img/produto-3.svg',
-        shortDesc: 'Caixa cilíndrica estilo chapeleira com detalhes em dourado e etiqueta minimalista.',
-        fullDesc: 'Versátil e charmosa, funciona tanto como embalagem marcante quanto como caixa organizadora para decorar estantes, penteadeiras ou closets com suavidade.',
-        details: 'Medidas aproximadas: 18 cm diâmetro × 16 cm altura · Friso dourado na base.'
-    },
-    {
-        id: 'dupla-caixas-brisa',
-        name: 'Dupla de Caixas Brisa',
-        category: 'Kits',
-        price: 54.00,
-        image: './img/produto-4.svg',
-        shortDesc: 'Conjunto com 2 caixas combinadas em creme solar e blush para compor presentes.',
-        fullDesc: 'Duas caixas de tamanhos complementares que conversam entre si nos tons suaves da marca. Ótima opção para quem quer empilhar, organizar ou montar duas entregas harmoniosas.',
-        details: 'Contém 2 unidades (P e M) · Papelão cartonado de alta gramatura.'
-    },
-    {
-        id: 'caixa-visor-orvalho',
-        name: 'Caixa com Visor Orvalho',
-        category: 'Presentes',
-        price: 42.00,
-        image: './img/produto-5.svg',
-        shortDesc: 'Caixa cartonada com visor transparente em arco para revelar o conteúdo com charme.',
-        fullDesc: 'O recorte em arco com acetato cristal deixa o presente parcialmente à mostra antes mesmo da abertura, trazendo um toque editorial a lembranças e encomendas.',
-        details: 'Medidas aproximadas: 24 × 18 × 9 cm · Visor em acetato · Cinta dourada.'
-    },
-    {
-        id: 'kit-trio-atelier',
-        name: 'Kit Trio Atelier',
-        category: 'Kits',
-        price: 68.00,
-        image: './img/produto-6.svg',
-        shortDesc: 'Trio escalonado de caixas nos tons creme, pêssego e blush com laço central.',
-        fullDesc: 'Nosso kit mais completo: três tamanhos pensados para decoração, organização de objetos ou montagem de presentes em camadas com identidade visual impecável.',
-        details: 'Contém 3 caixas (P, M e G) · Acabamento fosco aveludado · Pronto para uso.'
+        id: 'caixa-corporativa',
+        name: 'Caixa Corporativa',
+        category: 'Corporativas',
+        price: 180.00,
+        size: '25 × 25 × 7,5 cm',
+        image: './img/caixacorporativo1.jpg',
+        media: [
+            {
+                type: 'image',
+                src: './img/caixacorporativo1.jpg',
+                alt: 'Caixa Corporativa aberta com nichos sob medida'
+            },
+            {
+                type: 'image',
+                src: './img/caixacorporativo3.jpg',
+                alt: 'Tampa da Caixa Corporativa com logo personalizada em dourado'
+            },
+            {
+                type: 'image',
+                src: './img/caixacorporativo2.jpg',
+                alt: 'Detalhe interno do berço sob medida da Caixa Corporativa'
+            },
+            {
+                type: 'video',
+                src: './img/caixacorporativo4.mp4',
+                poster: './img/caixacorporativo2.jpg',
+                alt: 'Vídeo da Caixa Corporativa'
+            }
+        ],
+        shortDesc: 'Caixa rígida personalizada com logo em dourado e berço interno sob medida para brindes, entrega de chaves e presentes corporativos.',
+        fullDesc: 'Ideal para ações corporativas, kits de boas-vindas e entrega de chaves. Produzida em cartonagem rígida com acabamento fosco sofisticado, tampa com aplicação de logo em dourado e berço interno com divisórias sob medida para acomodar bebida, chaveiro e mimos com elegância.',
+        details: 'Medida: 25 × 25 × 7,5 cm · Cartonagem rígida com berço interno sob medida · Personalização com a logo da sua empresa.'
     }
 ];
 
-const CART_KEY = 'capim_dourado_sacola_v2';
-const FAV_KEY = 'capim_dourado_favs_v1';
+const CART_KEY = 'capim_dourado_sacola_v3';
+const FAV_KEY = 'capim_dourado_favs_v2';
 // Coloque seu número com DDI + DDD (ex: '5511999999999').
 // Se ficar vazio, abre o WhatsApp para escolher o contato.
 const WHATSAPP_NUMBER = '';
@@ -92,6 +66,8 @@ let sortMode = 'featured';
 let modalProduct = null;
 let modalQty = 1;
 let modalRibbon = 'Dourado';
+let modalMediaList = [];
+let modalMediaIndex = 0;
 
 function loadJSON(key, fallback) {
     try {
@@ -259,6 +235,7 @@ function renderProducts() {
     }
 
     if (!list.length) {
+        grid.classList.remove('single-item');
         const isFavEmpty = currentCategory === 'Favoritos';
         grid.innerHTML = `
             <div class="empty-state">
@@ -275,9 +252,17 @@ function renderProducts() {
         return;
     }
 
+    grid.classList.toggle('single-item', list.length === 1);
+
     grid.innerHTML = list
         .map((product) => {
             const isFav = favorites.includes(product.id);
+            const media = product.media || [];
+            const photoCount = media.filter((m) => m.type === 'image').length;
+            const videoCount = media.filter((m) => m.type === 'video').length;
+            const mediaLabelParts = [];
+            if (photoCount) mediaLabelParts.push(`${photoCount} ${photoCount === 1 ? 'foto' : 'fotos'}`);
+            if (videoCount) mediaLabelParts.push(`${videoCount} ${videoCount === 1 ? 'vídeo' : 'vídeos'}`);
             return `
         <article class="product-card reveal visible">
             <div class="product-media">
@@ -297,9 +282,17 @@ function renderProducts() {
             <div class="product-body">
                 <h3 class="product-title">${product.name}</h3>
                 <p class="product-desc">${product.shortDesc}</p>
+                ${
+                    product.size || mediaLabelParts.length
+                        ? `<div class="product-meta-pills">
+                            ${product.size ? `<span class="meta-pill">${product.size}</span>` : ''}
+                            ${mediaLabelParts.length ? `<span class="meta-pill">${mediaLabelParts.join(' · ')}</span>` : ''}
+                           </div>`
+                        : ''
+                }
                 <div class="product-footer">
                     <span class="product-price">${formatBRL(product.price)}</span>
-                    <button class="product-link" type="button" data-open-product="${product.id}">Ver produto</button>
+                    <button class="product-link" type="button" data-open-product="${product.id}">Ver fotos e vídeo</button>
                 </div>
             </div>
         </article>
@@ -379,8 +372,85 @@ function initFilters() {
 }
 
 /* =========================================================
-   Modal de detalhes do produto + escolha de laço
+   Modal de detalhes do produto + galeria (fotos e vídeo)
    ========================================================= */
+function stopModalVideo() {
+    const video = document.getElementById('modalVideo');
+    if (video) {
+        video.pause();
+        video.currentTime = 0;
+    }
+}
+
+function setModalSlide(index) {
+    if (!modalMediaList.length) return;
+    modalMediaIndex = (index + modalMediaList.length) % modalMediaList.length;
+    const current = modalMediaList[modalMediaIndex];
+
+    const img = document.getElementById('modalImage');
+    const video = document.getElementById('modalVideo');
+    if (!img || !video) return;
+
+    stopModalVideo();
+
+    if (current.type === 'video') {
+        img.hidden = true;
+        video.hidden = false;
+        if (video.getAttribute('src') !== current.src) {
+            video.setAttribute('src', current.src);
+        }
+        if (current.poster) video.setAttribute('poster', current.poster);
+    } else {
+        video.hidden = true;
+        img.hidden = false;
+        img.src = current.src;
+        img.alt = current.alt || modalProduct?.name || '';
+    }
+
+    document.querySelectorAll('.thumb-btn').forEach((btn, i) => {
+        btn.classList.toggle('active', i === modalMediaIndex);
+    });
+}
+
+function renderModalThumbs() {
+    const thumbs = document.getElementById('modalThumbs');
+    const prevBtn = document.getElementById('galleryPrev');
+    const nextBtn = document.getElementById('galleryNext');
+    if (!thumbs) return;
+
+    const hasMultiple = modalMediaList.length > 1;
+    if (prevBtn) prevBtn.hidden = !hasMultiple;
+    if (nextBtn) nextBtn.hidden = !hasMultiple;
+    thumbs.hidden = !hasMultiple;
+
+    if (!hasMultiple) {
+        thumbs.innerHTML = '';
+        return;
+    }
+
+    thumbs.innerHTML = modalMediaList
+        .map((item, idx) => {
+            if (item.type === 'video') {
+                return `
+                    <button type="button" class="thumb-btn ${idx === 0 ? 'active' : ''}" data-thumb="${idx}" aria-label="Ver vídeo do produto">
+                        <img src="${item.poster || modalProduct?.image || ''}" alt="">
+                        <span class="thumb-play" aria-hidden="true">▶</span>
+                    </button>
+                `;
+            }
+            return `
+                <button type="button" class="thumb-btn ${idx === 0 ? 'active' : ''}" data-thumb="${idx}" aria-label="Ver foto ${idx + 1}">
+                    <img src="${item.src}" alt="">
+                </button>
+            `;
+        })
+        .join('');
+
+    thumbs.querySelectorAll('[data-thumb]').forEach((btn) => {
+        btn.addEventListener('click', () => setModalSlide(Number(btn.dataset.thumb)));
+    });
+}
+
 function openProductModal(productId) {
     const backdrop = document.getElementById('productModal');
     const product = PRODUCTS.find((p) => p.id === productId);
@@ -389,9 +459,15 @@ function openProductModal(productId) {
     modalProduct = product;
     modalQty = 1;
     modalRibbon = 'Dourado';
+    modalMediaList =
+        product.media && product.media.length
+            ? product.media
+            : [{ type: 'image', src: product.image, alt: product.name }];
+    modalMediaIndex = 0;
 
-    document.getElementById('modalImage').src = product.image;
-    document.getElementById('modalImage').alt = product.name;
+    renderModalThumbs();
+    setModalSlide(0);
+
     document.getElementById('modalCategory').textContent = product.category;
     document.getElementById('modalTitle').textContent = product.name;
     document.getElementById('modalPrice').textContent = formatBRL(product.price);
@@ -416,6 +492,7 @@ function openProductModal(productId) {
 function closeProductModal() {
     const backdrop = document.getElementById('productModal');
     if (!backdrop) return;
+    stopModalVideo();
     backdrop.classList.remove('open');
     backdrop.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';
@@ -426,6 +503,8 @@ function initModal() {
     if (!backdrop) return;
 
     document.getElementById('modalClose')?.addEventListener('click', closeProductModal);
+    document.getElementById('galleryPrev')?.addEventListener('click', () => setModalSlide(modalMediaIndex - 1));
+    document.getElementById('galleryNext')?.addEventListener('click', () => setModalSlide(modalMediaIndex + 1));
     backdrop.addEventListener('click', (e) => {
         if (e.target === backdrop) closeProductModal();
     });
