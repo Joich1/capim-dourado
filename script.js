@@ -1,4 +1,6 @@
 
+const COLOR_OPTIONS = ['Azul', 'Vermelha', 'Amarelo', 'Personalizada'];
+
 const PRODUCTS = [
     {
         id: 'caixa-corporativa',
@@ -6,6 +8,7 @@ const PRODUCTS = [
         category: 'Corporativas',
         price: 180.00,
         size: '25 × 25 × 7,5 cm',
+        hasRibbon: false,
         image: './img/caixacorporativo1.jpg',
         media: [
             {
@@ -32,15 +35,45 @@ const PRODUCTS = [
         ],
         shortDesc: 'Caixa rígida personalizada com logo em dourado e berço interno sob medida para brindes, entrega de chaves e presentes corporativos.',
         fullDesc: 'Ideal para ações corporativas, kits de boas-vindas e entrega de chaves. Produzida em cartonagem rígida com acabamento fosco sofisticado, tampa com aplicação de logo em dourado e berço interno com divisórias sob medida para acomodar bebida, chaveiro e mimos com elegância.',
-        details: 'Medida: 25 × 25 × 7,5 cm · Cartonagem rígida com berço interno sob medida · Personalização com a logo da sua empresa.'
+        details: 'Medida: 25 × 25 × 7,5 cm · Sem laço · Cartonagem rígida com berço interno sob medida · Personalização com a logo da sua empresa.'
+    },
+    {
+        id: 'caixa-trufas',
+        name: 'Caixa Trufas',
+        category: 'Presentes',
+        price: 15.00,
+        size: '9 × 9 × 5 cm',
+        hasRibbon: true,
+        image: './img/caixatrufa1.jpg',
+        media: [
+            {
+                type: 'image',
+                src: './img/caixatrufa1.jpg',
+                alt: 'Caixa Trufas com laço de cetim delicado e flores secas'
+            },
+            {
+                type: 'image',
+                src: './img/caixatrufa2.jpg',
+                alt: 'Caixa Trufas azul com laço de organza e cetim'
+            },
+            {
+                type: 'video',
+                src: './img/caixatrufa3.mp4',
+                poster: './img/caixatrufa2.jpg',
+                alt: 'Vídeo mostrando o interior da Caixa Trufas com 4 bombons'
+            }
+        ],
+        shortDesc: 'Caixa rígida com tampa articulada e laço delicado, ideal para acomodar até 4 trufas ou bombons com charme.',
+        fullDesc: 'Perfeita para lembrancinhas, presentes corporativos e datas especiais. Produzida em cartonagem rígida com acabamento fosco e laço delicado, acomoda com perfeição até 4 trufas ou bombons (como Ferrero Rocher).',
+        details: 'Medida: 9 × 9 × 5 cm · Com laço incluso · Acomoda até 4 trufas ou bombons · Cores sob consulta.'
     }
 ];
 
-const CART_KEY = 'capim_dourado_sacola_v3';
+const CART_KEY = 'capim_dourado_sacola_v4';
 const FAV_KEY = 'capim_dourado_favs_v2';
 // Coloque seu número com DDI + DDD (ex: '5511999999999').
 // Se ficar vazio, abre o WhatsApp para escolher o contato.
-const WHATSAPP_NUMBER = '';
+const WHATSAPP_NUMBER = '553197694367';
 
 const formatBRL = (value) =>
     value.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
@@ -65,7 +98,8 @@ let searchQuery = '';
 let sortMode = 'featured';
 let modalProduct = null;
 let modalQty = 1;
-let modalRibbon = 'Dourado';
+let modalBoxColor = 'Azul';
+let modalRibbon = 'Azul';
 let modalMediaList = [];
 let modalMediaIndex = 0;
 
@@ -235,7 +269,7 @@ function renderProducts() {
     }
 
     if (!list.length) {
-        grid.classList.remove('single-item');
+        grid.classList.remove('single-item', 'two-items');
         const isFavEmpty = currentCategory === 'Favoritos';
         grid.innerHTML = `
             <div class="empty-state">
@@ -253,6 +287,7 @@ function renderProducts() {
     }
 
     grid.classList.toggle('single-item', list.length === 1);
+    grid.classList.toggle('two-items', list.length === 2);
 
     grid.innerHTML = list
         .map((product) => {
@@ -306,7 +341,9 @@ function renderProducts() {
 
     grid.querySelectorAll('[data-quick-add]').forEach((btn) => {
         btn.addEventListener('click', () => {
-            addToCart(btn.dataset.quickAdd, 1, 'Dourado', '');
+            const prod = PRODUCTS.find((p) => p.id === btn.dataset.quickAdd);
+            const ribbonVal = prod && prod.hasRibbon ? 'Azul' : null;
+            addToCart(btn.dataset.quickAdd, 1, 'Azul', ribbonVal, '');
             showToast('Adicionada à sacola ✨');
         });
     });
@@ -451,6 +488,27 @@ function renderModalThumbs() {
     });
 }
 
+function syncColorOptionUI() {
+    const boxLabel = document.getElementById('selectedBoxColorName');
+    const boxHint = document.getElementById('boxCustomHint');
+    if (boxLabel) boxLabel.textContent = modalBoxColor;
+    if (boxHint) boxHint.hidden = modalBoxColor !== 'Personalizada';
+    document.querySelectorAll('[data-box-color]').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.boxColor === modalBoxColor);
+    });
+
+    const ribbonWrap = document.getElementById('ribbonColorOption');
+    const ribbonLabel = document.getElementById('selectedRibbonName');
+    const ribbonHint = document.getElementById('ribbonCustomHint');
+    const showRibbon = Boolean(modalProduct && modalProduct.hasRibbon);
+    if (ribbonWrap) ribbonWrap.hidden = !showRibbon;
+    if (ribbonLabel) ribbonLabel.textContent = modalRibbon;
+    if (ribbonHint) ribbonHint.hidden = !showRibbon || modalRibbon !== 'Personalizada';
+    document.querySelectorAll('[data-ribbon]').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.ribbon === modalRibbon);
+    });
+}
+
 function openProductModal(productId) {
     const backdrop = document.getElementById('productModal');
     const product = PRODUCTS.find((p) => p.id === productId);
@@ -458,7 +516,8 @@ function openProductModal(productId) {
 
     modalProduct = product;
     modalQty = 1;
-    modalRibbon = 'Dourado';
+    modalBoxColor = 'Azul';
+    modalRibbon = product.hasRibbon ? 'Azul' : null;
     modalMediaList =
         product.media && product.media.length
             ? product.media
@@ -475,11 +534,7 @@ function openProductModal(productId) {
     document.getElementById('modalDetails').textContent = product.details;
     document.getElementById('modalQtyValue').textContent = String(modalQty);
 
-    const ribbonLabel = document.getElementById('selectedRibbonName');
-    if (ribbonLabel) ribbonLabel.textContent = modalRibbon;
-    document.querySelectorAll('.ribbon-dot').forEach((dot) => {
-        dot.classList.toggle('active', dot.dataset.ribbon === modalRibbon);
-    });
+    syncColorOptionUI();
     const noteInput = document.getElementById('modalNote');
     if (noteInput) noteInput.value = '';
 
@@ -509,13 +564,17 @@ function initModal() {
         if (e.target === backdrop) closeProductModal();
     });
 
-    document.querySelectorAll('.ribbon-dot').forEach((dot) => {
-        dot.addEventListener('click', () => {
-            modalRibbon = dot.dataset.ribbon;
-            document.querySelectorAll('.ribbon-dot').forEach((d) => d.classList.remove('active'));
-            dot.classList.add('active');
-            const label = document.getElementById('selectedRibbonName');
-            if (label) label.textContent = modalRibbon;
+    document.querySelectorAll('[data-box-color]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+            modalBoxColor = btn.dataset.boxColor;
+            syncColorOptionUI();
+        });
+    });
+
+    document.querySelectorAll('[data-ribbon]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+            modalRibbon = btn.dataset.ribbon;
+            syncColorOptionUI();
         });
     });
 
@@ -534,7 +593,8 @@ function initModal() {
     document.getElementById('modalAddBtn')?.addEventListener('click', () => {
         if (!modalProduct) return;
         const note = (document.getElementById('modalNote')?.value || '').trim();
-        addToCart(modalProduct.id, modalQty, modalRibbon, note);
+        const ribbonVal = modalProduct.hasRibbon ? modalRibbon : null;
+        addToCart(modalProduct.id, modalQty, modalBoxColor, ribbonVal, note);
         closeProductModal();
         openCartDrawer();
         showToast(`${modalQty}x ${modalProduct.name} na sacola`);
@@ -544,37 +604,41 @@ function initModal() {
 /* =========================================================
    Sacola lateral
    ========================================================= */
-function makeCartKey(productId, ribbon, note) {
-    return `${productId}__${ribbon || 'Dourado'}__${note || ''}`;
+function makeCartKey(productId, boxColor, ribbon, note) {
+    return `${productId}__${boxColor || 'Azul'}__${ribbon || 'sem-laco'}__${note || ''}`;
 }
 
-function addToCart(productId, qty = 1, ribbon = 'Dourado', note = '') {
-    const key = makeCartKey(productId, ribbon, note);
-    const existing = cart.find((item) => (item.key || makeCartKey(item.id, item.ribbon, item.note)) === key);
+function addToCart(productId, qty = 1, boxColor = 'Azul', ribbon = null, note = '') {
+    const key = makeCartKey(productId, boxColor, ribbon, note);
+    const existing = cart.find((item) => item.key === key);
     if (existing) {
         existing.qty += qty;
     } else {
-        cart.push({ key, id: productId, qty, ribbon, note });
+        cart.push({ key, id: productId, qty, boxColor, ribbon, note });
     }
     saveJSON(CART_KEY, cart);
     renderCart();
 }
 
 function updateCartQty(itemKey, delta) {
-    const item = cart.find((i) => (i.key || makeCartKey(i.id, i.ribbon, i.note)) === itemKey);
+    const item = cart.find((i) => i.key === itemKey);
     if (!item) return;
     item.qty += delta;
     if (item.qty <= 0) {
-        cart = cart.filter((i) => (i.key || makeCartKey(i.id, i.ribbon, i.note)) !== itemKey);
+        cart = cart.filter((i) => i.key !== itemKey);
     }
     saveJSON(CART_KEY, cart);
     renderCart();
 }
 
 function removeFromCart(itemKey) {
-    cart = cart.filter((i) => (i.key || makeCartKey(i.id, i.ribbon, i.note)) !== itemKey);
+    cart = cart.filter((i) => i.key !== itemKey);
     saveJSON(CART_KEY, cart);
     renderCart();
+}
+
+function formatColorLabel(color) {
+    return color === 'Personalizada' ? 'Personalizada (informar no WhatsApp)' : color;
 }
 
 function renderCart() {
@@ -609,24 +673,30 @@ function renderCart() {
         .map((item) => {
             const product = PRODUCTS.find((p) => p.id === item.id);
             if (!product) return '';
-            const key = item.key || makeCartKey(item.id, item.ribbon, item.note);
             const itemTotal = product.price * item.qty;
-            const ribbon = item.ribbon || 'Dourado';
+            const boxColor = item.boxColor || 'Azul';
+            const metaLines = [`Caixa: ${escapeHTML(formatColorLabel(boxColor))}`];
+            if (product.hasRibbon && item.ribbon) {
+                metaLines.push(`Laço: ${escapeHTML(formatColorLabel(item.ribbon))}`);
+            }
+            if (item.note) {
+                metaLines.push(`Cartão: "${escapeHTML(item.note)}"`);
+            }
             total += itemTotal;
             return `
                 <div class="cart-item">
                     <img src="${product.image}" alt="${product.name}">
                     <div class="cart-item-info">
                         <h4>${product.name}</h4>
-                        <div class="cart-item-meta">Laço: ${escapeHTML(ribbon)}${item.note ? `<br>Cartão: "${escapeHTML(item.note)}"` : ''}</div>
+                        <div class="cart-item-meta">${metaLines.join('<br>')}</div>
                         <div class="cart-item-price">${formatBRL(itemTotal)}</div>
                         <div class="cart-item-actions">
                             <div class="qty-control" style="transform: scale(0.9); transform-origin: left;">
-                                <button type="button" data-cart-minus="${escapeHTML(key)}" aria-label="Diminuir">−</button>
+                                <button type="button" data-cart-minus="${escapeHTML(item.key)}" aria-label="Diminuir">−</button>
                                 <span>${item.qty}</span>
-                                <button type="button" data-cart-plus="${escapeHTML(key)}" aria-label="Aumentar">+</button>
+                                <button type="button" data-cart-plus="${escapeHTML(item.key)}" aria-label="Aumentar">+</button>
                             </div>
-                            <button type="button" class="cart-remove" data-cart-remove="${escapeHTML(key)}">Remover</button>
+                            <button type="button" class="cart-remove" data-cart-remove="${escapeHTML(item.key)}">Remover</button>
                         </div>
                     </div>
                 </div>
@@ -667,9 +737,14 @@ function buildOrderSummary() {
         .map((item) => {
             const p = PRODUCTS.find((x) => x.id === item.id);
             if (!p) return '';
-            const ribbon = item.ribbon || 'Dourado';
-            const notePart = item.note ? ` | Cartão: "${item.note}"` : '';
-            return `${item.qty}x ${p.name} (Laço: ${ribbon}${notePart}) — ${formatBRL(p.price * item.qty)}`;
+            const details = [`Caixa: ${formatColorLabel(item.boxColor || 'Azul')}`];
+            if (p.hasRibbon && item.ribbon) {
+                details.push(`Laço: ${formatColorLabel(item.ribbon)}`);
+            }
+            if (item.note) {
+                details.push(`Cartão: "${item.note}"`);
+            }
+            return `${item.qty}x ${p.name} (${details.join(' | ')}) — ${formatBRL(p.price * item.qty)}`;
         })
         .filter(Boolean)
         .join('\n');

@@ -89,7 +89,7 @@
                 <div class="hero-visual">
                     <div class="hero-arch-wrap">
                         <div class="hero-arch">
-                            <img src="./img/caixacorporativo1.jpg" alt="Caixa Corporativa Capim Dourado com berço sob medida">
+                            <img src="./img/caixatrufa1.jpg" alt="Caixa Trufas Capim Dourado com laço delicado e flores secas">
                         </div>
                         <div class="hero-floating-card">
                             <span class="hero-floating-icon">
@@ -136,6 +136,7 @@
                     <div class="filter-pills" role="tablist" aria-label="Filtrar caixas por categoria">
                         <button type="button" class="filter-btn active" data-category="Todos">Todos</button>
                         <button type="button" class="filter-btn" data-category="Corporativas">Corporativas</button>
+                        <button type="button" class="filter-btn" data-category="Presentes">Presentes</button>
                         <button type="button" class="filter-btn filter-fav" data-category="Favoritos">
                             <span aria-hidden="true">♥</span> Favoritos <span class="fav-count" id="favCount">0</span>
                         </button>
@@ -153,7 +154,7 @@
                     </div>
 
                     <div class="toolbar-right">
-                        <span class="results-count" id="resultsCount">1 caixa</span>
+                        <span class="results-count" id="resultsCount">2 caixas</span>
                         <select id="sortSelect" class="sort-select" aria-label="Ordenar caixas">
                             <option value="featured">Destaques</option>
                             <option value="price-asc">Menor preço</option>
@@ -221,11 +222,11 @@
                 <div class="faq-list reveal" id="faqList">
                     <div class="faq-item">
                         <button type="button" class="faq-question" aria-expanded="false">
-                            <span>Posso escolher a cor do laço da minha caixa?</span>
+                            <span>Posso escolher a cor da caixa e do laço?</span>
                             <span class="faq-icon" aria-hidden="true">+</span>
                         </button>
                         <div class="faq-answer">
-                            <p>Sim! Ao clicar em "Ver produto" você pode escolher entre laço Dourado, Pétala Rosé, Creme Solar ou sem laço, e sua escolha já vai direto para o resumo do pedido.</p>
+                            <p>Sim! Ao abrir o produto você escolhe a cor da caixa e, nos modelos que acompanham laço, também escolhe a cor do laço — incluindo a opção de cor personalizada para combinar no WhatsApp.</p>
                         </div>
                     </div>
                     <div class="faq-item">
@@ -353,14 +354,50 @@
                 <p class="modal-desc" id="modalDesc"></p>
                 <div class="modal-details" id="modalDetails"></div>
 
-                <div class="modal-option">
-                    <span class="option-label">Cor do laço: <strong id="selectedRibbonName">Dourado</strong></span>
-                    <div class="ribbon-choices" id="ribbonChoices">
-                        <button type="button" class="ribbon-dot active" data-ribbon="Dourado" style="--dot: #C99645;" title="Dourado" aria-label="Laço Dourado"></button>
-                        <button type="button" class="ribbon-dot" data-ribbon="Pétala Rosé" style="--dot: #F4BAC8;" title="Pétala Rosé" aria-label="Laço Pétala Rosé"></button>
-                        <button type="button" class="ribbon-dot" data-ribbon="Creme Solar" style="--dot: #F6E3B6;" title="Creme Solar" aria-label="Laço Creme Solar"></button>
-                        <button type="button" class="ribbon-dot ribbon-none" data-ribbon="Sem laço" title="Sem laço" aria-label="Sem laço">×</button>
+                <div class="modal-option" id="boxColorOption">
+                    <span class="option-label">Cor da caixa: <strong id="selectedBoxColorName">Azul</strong></span>
+                    <div class="ribbon-choices" id="boxColorChoices">
+                        <button type="button" class="color-chip active" data-box-color="Azul">
+                            <span class="chip-dot" style="--dot: #2b5a8a;"></span>
+                            Azul
+                        </button>
+                        <button type="button" class="color-chip" data-box-color="Vermelha">
+                            <span class="chip-dot" style="--dot: #b93843;"></span>
+                            Vermelha
+                        </button>
+                        <button type="button" class="color-chip" data-box-color="Amarelo">
+                            <span class="chip-dot" style="--dot: #e2b43b;"></span>
+                            Amarelo
+                        </button>
+                        <button type="button" class="color-chip" data-box-color="Personalizada">
+                            <span class="chip-dot chip-custom"></span>
+                            Personalizada
+                        </button>
                     </div>
+                    <p class="option-hint" id="boxCustomHint" hidden>Ao enviar o pedido pelo WhatsApp, informe a cor desejada para a caixa.</p>
+                </div>
+
+                <div class="modal-option" id="ribbonColorOption">
+                    <span class="option-label">Cor do laço: <strong id="selectedRibbonName">Azul</strong></span>
+                    <div class="ribbon-choices" id="ribbonChoices">
+                        <button type="button" class="color-chip active" data-ribbon="Azul">
+                            <span class="chip-dot" style="--dot: #2b5a8a;"></span>
+                            Azul
+                        </button>
+                        <button type="button" class="color-chip" data-ribbon="Vermelha">
+                            <span class="chip-dot" style="--dot: #b93843;"></span>
+                            Vermelha
+                        </button>
+                        <button type="button" class="color-chip" data-ribbon="Amarelo">
+                            <span class="chip-dot" style="--dot: #e2b43b;"></span>
+                            Amarelo
+                        </button>
+                        <button type="button" class="color-chip" data-ribbon="Personalizada">
+                            <span class="chip-dot chip-custom"></span>
+                            Personalizada
+                        </button>
+                    </div>
+                    <p class="option-hint" id="ribbonCustomHint" hidden>Ao enviar o pedido pelo WhatsApp, informe a cor desejada para o laço.</p>
                 </div>
 
                 <div class="modal-option">

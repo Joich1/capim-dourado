@@ -2043,24 +2043,110 @@ main {
     grid-template-columns: 1fr;
 }
 
+.products-grid.two-items {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 920px;
+    margin: 0 auto;
+}
+
 .products-grid.single-item .product-card {
     display: grid;
     grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
     align-items: stretch;
     max-width: 920px;
     margin: 0 auto;
+    overflow: hidden;
 }
 
 .products-grid.single-item .product-media {
-    aspect-ratio: 4 / 3;
+    aspect-ratio: auto;
+    width: 100%;
     height: 100%;
+    min-width: 0;
     min-height: 360px;
+    max-height: 440px;
+    overflow: hidden;
+}
+
+.products-grid.single-item .product-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
 }
 
 .products-grid.single-item .product-body {
+    min-width: 0;
     padding: 36px 40px;
     justify-content: center;
     gap: 12px;
+    background-color: var(--surface);
+}
+
+/* Chips de escolha de cor da caixa e do laço */
+.ribbon-choices {
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.color-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 12px;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--line);
+    background-color: var(--surface);
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--ink-soft);
+    transition: border-color var(--transition), background-color var(--transition), color var(--transition), box-shadow var(--transition);
+}
+
+.color-chip:hover {
+    border-color: var(--gold-soft);
+    color: var(--ink);
+}
+
+.color-chip.active {
+    border-color: var(--ink);
+    background-color: var(--cream);
+    color: var(--ink);
+    box-shadow: 0 0 0 2px rgba(182, 132, 58, 0.25);
+}
+
+.chip-dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background-color: var(--dot, var(--cream));
+    border: 1px solid rgba(58, 42, 34, 0.18);
+    flex-shrink: 0;
+}
+
+.chip-custom {
+    background: conic-gradient(#2b5a8a, #b93843, #e2b43b, #ffced8, #2b5a8a);
+}
+
+.option-hint {
+    font-size: 12px;
+    color: var(--gold-deep);
+    background-color: var(--cream);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    padding: 7px 11px;
+    line-height: 1.4;
+}
+
+.modal-option[hidden],
+.option-hint[hidden] {
+    display: none !important;
+}
+
+@media (max-width: 720px) {
+    .products-grid.two-items {
+        grid-template-columns: 1fr;
+    }
 }
 
 .products-grid.single-item .product-title {
